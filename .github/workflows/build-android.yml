@@ -21,11 +21,10 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Enable DEBUG_PREMIUM
-        run: echo "DEBUG_PREMIUM=true" >> android/local.properties
+      - name: Accept Android SDK Licenses
+        run: |
+          yes | sdkmanager --licenses || true
+          echo "DEBUG_PREMIUM=true" >> android/local.properties
 
       - name: Grant execute permission for gradlew
         run: chmod +x android/gradlew
